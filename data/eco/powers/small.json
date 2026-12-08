@@ -1,0 +1,19 @@
+{
+    "type": "apoli:multiple",
+    "small": {
+        "type": "apoli:scale",
+        "scale": 0.25,
+        "scale_types": [
+            "width",
+            "height"
+        ]
+    },
+    "health": {
+        "type": "apoli:attribute",
+        "modifier": {
+            "attribute": "minecraft:generic.max_health",
+            "operation": "addition",
+            "value": -6
+        }
+    }
+}

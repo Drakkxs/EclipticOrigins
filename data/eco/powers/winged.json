@@ -1,0 +1,142 @@
+{
+    "type": "apoli:multiple",
+    "flight": {
+        "type": "apoli:creative_flight"
+    },
+    "soft_landing": {
+        "type": "apoli:modify_falling",
+        "take_fall_damage": false,
+        "modifier": {
+            "operation": "standard_multiply_base",
+            "value": 0.25
+        }
+    },
+    "soaked": {
+        "type": "apoli:modify_air_speed",
+        "modifier": {
+            "operation": "multiply_base_multiplicative",
+            "value": -0.95
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:creative_flying"
+                },
+                {
+                    "type": "apoli:or",
+                    "conditions": [
+                        {
+                            "type": "apoli:in_rain"
+                        },
+                        {
+                            "type": "apoli:fluid_height",
+                            "fluid": "minecraft:water",
+                            "comparison": "==",
+                            "compare_to": 0,
+                            "inverted": true
+                        }
+                    ]
+                }
+                
+            ]
+        }
+    },
+    "soaked_2": {
+        "type": "apoli:modify_velocity",
+        "axes": [
+            "y"
+        ],
+        "modifier": {
+            "operation": "multiply_total",
+            "value": -0.7
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:creative_flying"
+                },
+                {
+                    "type": "apoli:or",
+                    "conditions": [
+                        {
+                            "type": "apoli:in_rain"
+                        },
+                        {
+                            "type": "apoli:fluid_height",
+                            "fluid": "minecraft:water",
+                            "comparison": "==",
+                            "compare_to": 0,
+                            "inverted": true
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "unsoaked": {
+        "type": "apoli:modify_air_speed",
+        "modifier": {
+            "operation": "multiply_base_multiplicative",
+            "value": -0.65
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:creative_flying"
+                },
+                {
+                    "type": "apoli:and",
+                    "conditions": [
+                        {
+                            "type": "apoli:in_rain",
+                            "inverted": true
+                        },
+                        {
+                            "type": "apoli:fluid_height",
+                            "fluid": "minecraft:water",
+                            "comparison": "==",
+                            "compare_to": 0                        
+                        }
+                    ]
+                }
+                
+            ]
+        }
+    },
+    "unsoaked_2": {
+        "type": "apoli:modify_velocity",
+        "axes": [
+            "y"
+        ],
+        "modifier": {
+            "operation": "multiply_total",
+            "value": -0.4
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:creative_flying"
+                },
+                {
+                    "type": "apoli:and",
+                    "conditions": [
+                        {
+                            "type": "apoli:in_rain",
+                            "inverted": true
+                        },
+                        {
+                            "type": "apoli:fluid_height",
+                            "fluid": "minecraft:water",
+                            "comparison": "==",
+                            "compare_to": 0
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "type": "apoli:multiple",
+    "cooldown": {
+        "type": "apoli:cooldown",
+        "cooldown": 20
+    },
+    "reduced": {
+        "type": "apoli:modify_food",
+        "item_condition": {
+            "type": "apoli:food"
+        },
+        "food_modifiers": [
+            {
+                "operation": "max_total",
+                "value": 1
+            }
+        ]
+    },
+    "flower_feeding": {
+        "type": "apoli:action_on_block_use",
+        "entity_action": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:feed",
+                    "food": 4,
+                    "saturation": 0.5
+                },
+                {
+                    "type": "apoli:trigger_cooldown",
+                    "power": "eco:food_cooldown"
+                }
+            ]
+            
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:sneaking"
+                },
+                {
+                    "type": "apoli:equipped_item",
+                    "equipment_slot": "mainhand",
+                    "item_condition": {
+                        "type": "apoli:empty"
+                    }
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "eco:food_cooldown",
+                    "comparison": "==",
+                    "compare_to": 0
+                }
+            ]
+        }
+    }
+}

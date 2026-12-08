@@ -1,0 +1,10 @@
+{
+    "powers": [
+        "eco:small",
+        "eco:winged",
+        "eco:food"
+    ],
+    "icon": "minecraft:lantern",
+    "impact": 2,
+    "name": "Mothkin"
+}
