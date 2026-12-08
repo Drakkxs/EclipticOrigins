@@ -1,0 +1,5 @@
+-- Moth Origin Notes
+- Hard to Fly
+- Produces Silk
+- Cannot Usually Eat
+- Smol
