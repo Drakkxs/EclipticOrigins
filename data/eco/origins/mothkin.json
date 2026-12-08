@@ -1,8 +1,8 @@
 {
     "powers": [
-        "eco:small",
-        "eco:winged",
-        "eco:food"
+        "eco:moth/small",
+        "eco:moth/winged",
+        "eco:moth/food"
     ],
     "icon": "minecraft:lantern",
     "impact": 2,
