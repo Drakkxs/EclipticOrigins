@@ -6,7 +6,8 @@
         "eco:moth/lamp",
         "eco:moth/extraction",
         "eco:moth/camo",
-        "eco:moth/silk"
+        "eco:moth/silk",
+        "eco:moth/burning"
     ],
     "icon": "minecraft:lantern",
     "impact": 2,
