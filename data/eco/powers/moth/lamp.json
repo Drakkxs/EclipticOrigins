@@ -1,0 +1,25 @@
+{
+    "type": "apoli:multiple",
+    "nearby": {
+        "type": "apoli:action_over_time",
+        "interval": 50,
+        "condition": {
+            "type": "apoli:block_in_radius",
+            "inverted": false,
+            "radius": 5,
+            "shape": "sphere",
+            "comparison": ">=",
+            "compare_to": 1,
+            "block_condition": {
+                "type": "apoli:light_level",
+                "light_type": "block",
+                "comparison": ">=",
+                "compare_to": 10
+            }
+        },
+        "entity_action": {
+            "type": "apoli:heal",
+            "amount": 1
+        }
+    }
+}

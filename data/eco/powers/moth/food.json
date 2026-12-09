@@ -2,7 +2,7 @@
     "type": "apoli:multiple",
     "cooldown": {
         "type": "apoli:cooldown",
-        "cooldown": 20
+        "cooldown": 80
     },
     "reduced": {
         "type": "apoli:modify_food",
@@ -14,7 +14,11 @@
                 "operation": "max_total",
                 "value": 1
             }
-        ]
+        ],
+        "saturation_modifier": {
+            "operation": "max_total",
+            "value": 0
+        }
     },
     "flower_feeding": {
         "type": "apoli:action_on_block_use",
@@ -28,7 +32,7 @@
                 },
                 {
                     "type": "apoli:trigger_cooldown",
-                    "power": "eco:food_cooldown"
+                    "power": "eco:moth/food_cooldown"
                 }
             ]
             
@@ -48,11 +52,15 @@
                 },
                 {
                     "type": "apoli:resource",
-                    "resource": "eco:food_cooldown",
+                    "resource": "eco:moth/food_cooldown",
                     "comparison": "==",
                     "compare_to": 0
                 }
             ]
+        },
+        "block_condition": {
+            "type": "in_tag",
+            "tag": "minecraft:flowers"
         }
     }
 }
