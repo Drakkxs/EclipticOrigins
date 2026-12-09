@@ -1,0 +1,16 @@
+{
+	"powers": [
+		"ram:horned_charge",
+		"ram:headbutt",
+		"ram:mountain_climber",
+		"ram:woolly_insulation",
+		"ram:herbivore_diet",
+		"ram:rugged_resilience",
+		"ram:heavier_body",
+		"ram:large_appetite"
+	],
+	"icon": "minecraft:white_wool",
+	"impact": 3,
+	"name": "Ram",
+	"description": "The reality of the wool."
+}
