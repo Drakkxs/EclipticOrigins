@@ -1,0 +1,35 @@
+{
+    "type": "apoli:multiple",
+    "generate": {
+        "type": "apoli:action_on_key_press",
+        "key": "key.origins.secondary_active",
+        "entity_action": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:give",
+                    "stack": {
+                        "item": "minecraft:string",
+                        "amount": 1
+                    }
+                },
+                {
+                    "type": "apoli:exhaust",
+                    "amount": 8
+                },
+                {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.spider.step",
+                    "category": "players",
+                    "pitch": 2
+                }
+            ]
+        },
+        "condition": {
+            "type": "apoli:hunger",
+            "kind": "food",
+            "comparison": ">",
+            "compare_to": 6
+        }
+    }
+}

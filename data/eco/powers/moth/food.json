@@ -55,11 +55,15 @@
                     "resource": "eco:moth/food_cooldown",
                     "comparison": "==",
                     "compare_to": 0
+                },
+                {
+                    "type": "apoli:daytime",
+                    "inverted": true
                 }
             ]
         },
         "block_condition": {
-            "type": "in_tag",
+            "type": "apoli:in_tag",
             "tag": "minecraft:flowers"
         }
     }

@@ -3,7 +3,10 @@
         "eco:moth/small",
         "eco:moth/winged",
         "eco:moth/food",
-        "eco:moth/lamp"
+        "eco:moth/lamp",
+        "eco:moth/extraction",
+        "eco:moth/camo",
+        "eco:moth/silk"
     ],
     "icon": "minecraft:lantern",
     "impact": 2,

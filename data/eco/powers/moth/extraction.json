@@ -1,0 +1,20 @@
+{
+    "type": "apoli:modify_harvest",
+    "allow": true,
+    "block_condition": {
+        "type": "apoli:or",
+        "conditions": [
+            {
+                "type": "apoli:in_tag",
+                "tag": "minecraft:sword_efficient"
+            },
+            {
+                "type": "apoli:in_tag",
+                "tag": "fabric:mineable/shears"
+            }
+        ]
+    },
+    "stack": {
+        "item": "minecraft:shears"
+    }
+}

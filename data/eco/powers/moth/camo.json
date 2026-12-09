@@ -1,0 +1,171 @@
+{
+    "type": "apoli:multiple",
+    "cooldown": {
+        "type": "apoli:resource",
+        "min": 0,
+        "max": 80,
+        "start_value": 0,
+        "hud_render": {
+            "should_render": true,
+            "sprite_location": "origins:textures/gui/sprites/hud_render/spiderkolo/resource_bar_03.png",
+            "bar_index": 23,
+            "order": 2
+        }
+    },
+    "activebar": {
+        "type": "apoli:resource",
+        "min": 0,
+        "max": 1,
+        "start_value": 0
+    },
+    "regen": {
+        "type": "apoli:action_over_time",
+        "interval": 1,
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_cooldown",
+            "modifier": {
+                "operation": "add_base_early",
+                "value": 1
+            }
+        },
+        "condition": {
+            "type": "apoli:moving",
+            "inverted": true
+        }
+    },
+    "cancel": {
+        "type": "apoli:action_over_time",
+        "interval": 1,
+        "entity_action": {
+            "type": "apoli:and",
+            "actions": [ 
+                {
+                    "type": "apoli:modify_resource",
+                    "resource": "*:*_activebar",
+                    "modifier": {
+                        "operation": "set_total",
+                        "value": 0
+                    }  
+                },
+                {
+                    "type": "apoli:modify_resource",
+                    "resource": "*:*_cooldown",
+                    "modifier": {
+                        "operation": "set_total",
+                        "value": 0
+                    }  
+                },
+                {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.villager.work_cartographer",
+                    "pitch": 0.7,
+                    "category": "players"
+                }
+            ]
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:moving"
+                },
+                {
+                    "type": "apoli:sneaking",
+                    "inverted": true
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_activebar",
+                    "comparison": "==",
+                    "compare_to": 1
+                }
+            ]
+            
+        }
+    },
+    "cancel2": {
+        "type": "apoli:action_over_time",
+        "interval": 1,
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_cooldown",
+            "modifier": {
+                "operation": "set_total",
+                "value": 0
+            } 
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:moving"
+                },
+                {
+                    "type": "apoli:sneaking",
+                    "inverted": true
+                }
+            ]
+        }
+    },
+    "active": {
+        "type": "apoli:action_on_key_press",
+        "key": "key.origins.primary_active",
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_cooldown",
+                    "compare_to": 80,
+                    "comparison": "=="
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_activebar",
+                    "compare_to": 0,
+                    "comparison": "=="
+                }
+            ]
+        },
+        "entity_action": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:modify_resource",
+                    "resource": "*:*_activebar",
+                    "modifier": {
+                        "operation": "set_total",
+                        "value": 1
+                    }
+                },
+                {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.villager.work_cartographer",
+                    "pitch": 0.9,
+                    "category": "players"
+                }
+            ]
+        }
+    },
+    "translucent": {
+        "type": "apoli:model_color",
+        "alpha": "1 - (*:*_activebar / 2)",
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_activebar",
+            "compare_to": 1,
+            "comparison": "=="
+        }
+    },
+    "ignore": {
+        "type": "apoli:mobs_ignore",
+        "provokable": false,
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_activebar",
+            "comparison": "==",
+            "compare_to": 1
+        }
+    }
+}
