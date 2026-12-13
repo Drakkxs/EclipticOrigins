@@ -1,0 +1,22 @@
+{
+   "name": "Heavier Body",
+   "description": "Slower movement in water and unable to use boats.",
+   "type": "origins:multiple",
+   "slow_swimming_speed": {
+      "type": "origins:prevent_sprinting",
+      "condition": {
+         "type": "origins:submerged_in",
+         "fluid": "minecraft:water"
+      }
+   },
+   "prevent_boat_use": {
+      "type": "origins:prevent_entity_use",
+      "bientity_condition": {
+         "type": "origins:target_condition",
+         "condition": {
+            "type": "origins:in_tag",
+            "tag": "ram:boats"
+         }
+      }
+   }
+}
