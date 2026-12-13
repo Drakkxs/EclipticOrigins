@@ -1,0 +1,40 @@
+{
+    "type": "apoli:multiple",
+
+    "boost": {
+        "type": "apoli:action_on_key_press",
+        "key": "key.origins.primary_active",
+        "entity_action": {
+            "type": "apoli:add_velocity",
+            "z": 3,
+            "space": "local"
+        },
+        "cooldown": 100,
+        "condition": {
+            "type": "apoli:fall_flying"
+        }
+    },
+
+    "shot": {
+        "type": "apoli:fire_projectile",
+        "key": "key.origins.primary_active",
+        "entity_type": "minecraft:arrow",
+
+        "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+                {
+                    "type": "apoli:fall_flying",
+                    "inverted": true
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_boost",
+                    "comparison": "==",
+                    "compare_to": 0
+                }
+            ]
+            
+        }
+    }
+}

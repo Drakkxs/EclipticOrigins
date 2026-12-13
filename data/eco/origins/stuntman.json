@@ -1,7 +1,11 @@
 {
     "powers": [
         "eco:stuntman/rollerskates",
-        "eco:stuntman/flight"
+        "eco:stuntman/flight",
+        "eco:stuntman/pyro",
+        "eco:stuntman/risk",
+        "eco:stuntman/bang",
+        "eco:stuntman/trail"
     ],
     "impact": 3
 }

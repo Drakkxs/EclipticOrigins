@@ -1,0 +1,54 @@
+{
+    "type": "apoli:multiple",
+    "boom": {
+        "type": "apoli:function",
+        "entity_action": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:explode",
+                    "create_fire": false,
+                    "power": 4,
+                    "destruction_type": "none"
+                },
+                {
+                    "type": "apoli:spawn_particles",
+                    "particle": {
+                        "type": "minecrat:dust"
+                    },
+                    "spread": {
+                        "x": 0.5,
+                        "y": 0.5,
+                        "z": 0.5
+                    },
+                    "offset_y": 1,
+                    "count": 25
+                }
+            ]
+        }
+    },
+
+    "death": {
+        "type": "apoli:action_on_death",
+        "bientity_action": {
+            "type": "apoli:actor_action",
+            "action": {
+                "type": "apoli:run_function",
+                "function": "*:*_boom"
+            }
+        }
+    },
+
+    "hard_hit": {
+        "type": "apoli:action_when_hit",
+        "self_action": {
+            "type": "apoli:run_function",
+            "function": "*:*_boom"
+        },
+        "damage_condition": {
+            "type": "apoli:amount",
+            "comparison": ">=",
+            "compare_to": 10
+        }
+    }
+}

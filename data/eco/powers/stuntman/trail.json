@@ -1,0 +1,103 @@
+{
+    "type": "apoli:multiple",
+
+    "toggle": {
+        "type": "apoli:resource",
+        "min": 0,
+        "max": 1,
+        "start_value": 0
+    },
+
+    "key": {
+        "type": "apoli:action_on_key_press",
+        "key": "key.origins.secondary_active",
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_toggle",
+            "modifier": {
+                "operation": "set_base",
+                "value": "not(*:*_toggle)"
+            }
+        }
+    },
+
+    "normal": {
+        "type": "apoli:action_over_time",
+        "interval": 20,
+        "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_toggle",
+                    "comparison": "==",
+                    "compare_to": 0
+                },
+                {
+                    "type": "apoli:any_of",
+                    "conditions": [
+                        {
+                            "type": "apoli:sprinting"
+                        },
+                        {
+                            "type": "apoli:fall_flying"
+                        }
+                    ]
+                }
+            ]
+        },
+        "entity_action": {
+            "type": "apoli:spawn_particles",
+            "particle": {
+                "type": "apoli:custom",
+                "texture": "exo/textures/particle/spark.png",
+                "lifetime": 20,
+                "size": 1
+            },
+            
+            "offset_y": 0.5,
+            "space": "local",
+            "velocity_z": -0.2
+        }
+    },
+
+    "longlast": {
+        "type": "apoli:action_over_time",
+        "interval": 20,
+        "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_toggle",
+                    "comparison": "==",
+                    "compare_to": 1
+                },
+                {
+                    "type": "apoli:any_of",
+                    "conditions": [
+                        {
+                            "type": "apoli:sprinting"
+                        },
+                        {
+                            "type": "apoli:fall_flying"
+                        }
+                    ]
+                }
+            ]
+        },
+        "entity_action": {
+            "type": "apoli:spawn_particles",
+            "particle": {
+                "type": "apoli:custom",
+                "texture": "exo/textures/particle/spark.png",
+                "lifetime": 500,
+                "size": 2
+            },
+            
+            "offset_y": 0.5,
+            "space": "local",
+            "velocity_z": -0.2
+        }
+    }
+}
