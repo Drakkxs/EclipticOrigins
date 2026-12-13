@@ -1,26 +1,26 @@
 {
    "name": "Rugged Resilience",
    "description": "You have adapted to harsh environments. Gain a slight increase in resistance to environmental damage such as falls or suffocation, but you are slower to recover health naturally.",
-   "type": "origins:multiple",
+   "type": "apoli:multiple",
    "resistance_to_falls_and_suffocation": {
-      "type": "origins:modify_damage_taken",
+      "type": "apoli:modify_damage_taken",
       "damage_condition": {
-         "type": "origins:or",
+         "type": "apoli:or",
          "conditions": [
             {
-               "type": "origins:name",
+               "type": "apoli:name",
                "name": "fall"
             },
             {
-               "type": "origins:name",
+               "type": "apoli:name",
                "name": "fall.player"
             },
             {
-               "type": "origins:name",
+               "type": "apoli:name",
                "name": "inWall"
             },
             {
-               "type": "origins:name",
+               "type": "apoli:name",
                "name": "inWall.player"
             }
          ]
@@ -32,7 +32,7 @@
       }
    },
    "slow_healing": {
-      "type": "origins:modify_healing",
+      "type": "apoli:modify_healing",
       "modifier": {
          "operation": "multiply_total",
          "value": -0.5

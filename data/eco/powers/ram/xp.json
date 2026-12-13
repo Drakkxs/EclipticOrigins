@@ -1,0 +1,28 @@
+{
+    "type": "apoli:multiple",
+    "max_level": {
+        "type": "apoli:resource",
+        "min": 0,
+        "start_value": 0,
+        "hud_render": {
+            "should_render": false
+        }
+    },
+    "sleep_level_update": {
+        "type": "apoli:action_on_wake_up",
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_max_level",
+            "modifier": {
+                "operation": "set_total",
+                "value": "xp_level"
+            }
+        },
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_max_level",
+            "comparison": "<",
+            "compare_to": "xp_level"
+        }
+    }
+}

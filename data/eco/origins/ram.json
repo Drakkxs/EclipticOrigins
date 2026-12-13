@@ -1,13 +1,14 @@
 {
 	"powers": [
-		"ram:horned_charge",
-		"ram:headbutt",
-		"ram:mountain_climber",
-		"ram:woolly_insulation",
-		"ram:herbivore_diet",
-		"ram:rugged_resilience",
-		"ram:heavier_body",
-		"ram:large_appetite"
+		"eco:ram/horned_charge",
+		"eco:ram/headbutt",
+		"eco:ram/mountain_climber",
+		"eco:ram/woolly_insulation",
+		"eco:ram/herbivore_diet",
+		"eco:ram/rugged_resilience",
+		"eco:ram/heavier_body",
+		"eco:ram/large_appetite",
+		"eco:ram/xp"
 	],
 	"icon": "minecraft:white_wool",
 	"impact": 3,

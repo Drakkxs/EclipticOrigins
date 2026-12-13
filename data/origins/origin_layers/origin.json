@@ -1,6 +1,7 @@
 {
     "replace": false,
     "origins": [
-        "eco:mothkin"
+        "eco:mothkin",
+        "eco:ram"
     ]
 }

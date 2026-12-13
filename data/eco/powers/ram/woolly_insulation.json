@@ -1,24 +1,24 @@
 {
     "name": "Woolly Insulation",
     "description": "Natural resistance to freeze damage and reduced damage from fire.",
-    "type": "origins:modify_damage_taken",
+    "type": "apoli:modify_damage_taken",
     "damage_condition": {
-        "type": "origins:or",
+        "type": "apoli:or",
         "conditions": [
             {
-                "type": "origins:name",
+                "type": "apoli:name",
                 "name": "freeze"
             },
             {
-                "type": "origins:name",
+                "type": "apoli:name",
                 "name": "freeze.player"
             },
             {
-                "type": "origins:name",
+                "type": "apoli:name",
                 "name": "onFire"
             },
             {
-                "type": "origins:name",
+                "type": "apoli:name",
                 "name": "onFire.player"
             }
         ]
