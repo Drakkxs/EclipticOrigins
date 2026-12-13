@@ -1,0 +1,150 @@
+{
+    "type": "apoli:multiple",
+
+    "meter": {
+        "type": "apoli:resource",
+        "min": 0,
+        "max": 100,
+        "start_value": 0
+    },
+
+    "jump_meter": {
+        "type": "apoli:resource",
+        "min": 0,
+        "max": 1,
+        "start_value": 0
+    },
+
+    "running": {
+        "type": "apoli:action_over_time",
+        "condition": {
+            "type": "apoli:sprinting"
+        },
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_meter",
+            "modifier": {
+                "operation": "add_base_early",
+                "value": 5
+            }
+        },
+        "interval": 2
+    },
+
+    "stopping": {
+        "type": "apoli:action_over_time",
+        "interval": 2,
+        "condition": {
+            "type": "apoli:sprinting",
+            "inverted": true
+        },
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_meter",
+            "modifier": {
+                "operation": "standard_divide_base",
+                "value": 2
+
+            }
+        }
+    },
+
+    "jump_decay": {
+        "type": "apoli:action_on_land",
+        "entity_action": {
+            "type": "apoli:modify_resource",
+            "resource": "*:*_jump_boost",
+            "modifier": {
+                "operation": "set_base",
+                "value": 1
+            }
+        }
+    },
+
+    "velocity": {
+        "type": "apoli:modify_slipperiness",
+        "modifier": {
+            "operation": "multiply_base_multiplicative",
+            "value": "*:*_meter / 100 / 3"
+        }
+    },
+
+    "jump_boost": {
+        "type": "apoli:action_on_key_press",
+        "key": "key.jump",
+        "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+                {
+                    "type": "apoli:on_block"
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_meter",
+                    "comparison": ">",
+                    "compare_to": 0
+                }
+            ]
+        },
+        "entity_action": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:modify_resource",
+                    "resource": "*:*_jump_meter",
+                    "modifier": {
+                        "operation": "set_base",
+                        "value": 1
+                    }
+                },
+                {
+                    "type":"apoli:add_velocity",
+                    "z": "*:*_meter / 100 * 1",
+                    "y": "*:*_meter / 100 * 0.3",
+                    "space": "local"
+                }
+            ]
+        }
+    },
+
+    "speed_boost": {
+        "type": "apoli:attribute",
+        "modifier": {
+            "attribute": "minecraft:generic.movement_speed",
+            "value": "*:*_meter / 100 * 2",
+            "operation": "multiply_base"
+        }
+    },
+
+    "lock": {
+        "type": "apoli:modify_air_speed",
+        "modifier": {
+            "operation": "multiply_total_multiplicative",
+            "value": " 0 - *:*_jump_meter"
+        }
+    },
+
+    "fly_boost": {
+        "type": "apoli:action_over_time",
+        "interval": 10,
+        "condition": {
+            "type": "apoli:all_of",
+            "conditions": [
+                {
+                    "type": "apoli:fall_flying"
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_jump_meter",
+                    "comparison": ">",
+                    "compare_to": 0
+                }
+            ]
+        },
+        "rising_action": {
+            "type": "apoli:add_velocity",
+            "z": 10,
+            "space": "local"
+        }
+    }
+}

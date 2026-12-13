@@ -2,6 +2,7 @@
     "replace": false,
     "origins": [
         "eco:mothkin",
-        "eco:ram"
+        "eco:ram",
+        "eco:stuntman"
     ]
 }
