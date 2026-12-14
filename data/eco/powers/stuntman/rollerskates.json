@@ -56,7 +56,7 @@
             "resource": "*:*_jump_boost",
             "modifier": {
                 "operation": "set_base",
-                "value": 1
+                "value": 0
             }
         }
     },
@@ -142,9 +142,25 @@
             ]
         },
         "rising_action": {
-            "type": "apoli:add_velocity",
-            "z": 10,
-            "space": "local"
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:add_velocity",
+                    "z": "*:*_meter / 100 * 2",
+                    "space": "local"
+                },
+                {
+                    "type": "apoli:modify_resource",
+                    "resource": "*:*_jump_meter",
+                    "modifier": {
+                        "operation": "set_base",
+                        "value": 0
+                    }
+                }
+            ]
+            
+            
+            
         }
     }
 }

@@ -14,7 +14,14 @@
                 {
                     "type": "apoli:spawn_particles",
                     "particle": {
-                        "type": "minecrat:dust"
+                        "type": "minecrat:dust",
+                        "scale": 1,
+                        "color": [
+                            "[Uni]",
+                            "[Uni]",
+                            "[Uni]"
+                        ]
+                        
                     },
                     "spread": {
                         "x": 0.5,
@@ -23,6 +30,16 @@
                     },
                     "offset_y": 1,
                     "count": 25
+                },
+                {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.ender_dragon.flap",
+                    "category": "players"
+                },
+                {
+                    "type": "apoli:play_sound",
+                    "sound": "minecraft:entity.dragon_fireball.explode",
+                    "category": "players"
                 }
             ]
         }

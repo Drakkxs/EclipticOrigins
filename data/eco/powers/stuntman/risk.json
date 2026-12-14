@@ -4,20 +4,29 @@
     "fall_mult": {
         "type": "apoli:modify_damage_taken",
         "damage_condition": {
-            "type": "apoli:any_of",
+            "type": "apoli:all_of",
             "conditions": [
                 {
-                    "type": "apoli:from_falling"
+                    "type": "apoli:any_of",
+                    "conditions": [
+                        {
+                            "type": "apoli:from_falling"
+                        },
+                        {
+                            "type": "apoli:type",
+                            "damage_type": "fly_into_wall"
+                        }
+                    ]
                 },
                 {
-                    "type": "apoli:type",
-                    "damage_type": "fly_into_wall"
+                    "type": "apoli:bypasses_armor",
+                    "inverted": true
                 }
             ]
         },
         "modifier": {
             "operation": "multiply_total_multiplicative",
-            "value": 2
+            "value": "if(damage * 3 > 0, 2, 0)"
         }
     },
 
@@ -34,12 +43,16 @@
                     "type": "apoli:type",
                     "damage_type": "fly_into_wall",
                     "inverted": true
+                },
+                {
+                    "type": "apoli:bypasses_armor",
+                    "inverted": true
                 }
             ]
         },
         "modifier": {
             "operation": "multiply_total_multiplicative",
-            "value": 0.5
+            "value": "if(damage * 1.5 > 0, 0.5, 0)"
         }
     }
 }

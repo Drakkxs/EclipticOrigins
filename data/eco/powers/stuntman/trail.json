@@ -23,7 +23,7 @@
 
     "normal": {
         "type": "apoli:action_over_time",
-        "interval": 20,
+        "interval": 10,
         "condition": {
             "type": "apoli:all_of",
             "conditions": [
@@ -50,11 +50,11 @@
             "type": "apoli:spawn_particles",
             "particle": {
                 "type": "apoli:custom",
-                "texture": "exo/textures/particle/spark.png",
+                "texture": "minecraft:textures/particle/critical_hit.png",
                 "lifetime": 20,
-                "size": 1
+                "size": 0.4
             },
-            
+            "count": 2,
             "offset_y": 0.5,
             "space": "local",
             "velocity_z": -0.2
@@ -63,7 +63,7 @@
 
     "longlast": {
         "type": "apoli:action_over_time",
-        "interval": 20,
+        "interval": 5,
         "condition": {
             "type": "apoli:all_of",
             "conditions": [
@@ -90,11 +90,11 @@
             "type": "apoli:spawn_particles",
             "particle": {
                 "type": "apoli:custom",
-                "texture": "exo/textures/particle/spark.png",
+                "texture": "minecraft:textures/particle/critical_hit.png",
                 "lifetime": 500,
-                "size": 2
+                "size": 1
             },
-            
+            "count": 2,
             "offset_y": 0.5,
             "space": "local",
             "velocity_z": -0.2
